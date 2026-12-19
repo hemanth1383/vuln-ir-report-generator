@@ -2,6 +2,28 @@
 
 A command line tool that turns vulnerability scanner exports into prioritized remediation reports. It reads Nessus-style CSV and Qualys-style JSON exports, enriches each CVE with CISA Known Exploited Vulnerabilities (KEV) and EPSS data, ranks findings by risk, groups remediation work by owner, and writes both a Markdown report and a formatted Word (`.docx`) executive report.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    N[Nessus CSV export] --> P["vuln_reporter/models.py<br/>format detection and parsing"]
+    Q[Qualys JSON export] --> P
+    G[Generic CSV or JSON export] --> P
+    A["Asset inventory CSV<br/>owner, criticality, internet facing"] --> D["Deduplicate findings<br/>and drop informational items"]
+    P --> D
+    K[data/cisa_kev_snapshot.json] --> I[vuln_reporter/intel.py]
+    EP[data/epss_snapshot.csv] --> I
+    LIVE["--live: CISA KEV feed<br/>and FIRST EPSS API"] -.-> I
+    D --> S["vuln_reporter/scoring.py<br/>CVSS, EPSS, KEV, ransomware, exposure"]
+    I --> S
+    S --> PR["Priority P1 to P4<br/>with remediation targets"]
+    PR --> O[Group remediation by owner]
+    O --> MD[vuln_reporter/markdown_report.py]
+    O --> DX[vuln_reporter/docx_report.py]
+    MD --> MR[vulnerability_report.md]
+    DX --> WR[vulnerability_report.docx]
+```
+
 ## Features
 
 - Parses Nessus CSV, Qualys JSON, and generic CSV/JSON scan exports, with automatic format detection
