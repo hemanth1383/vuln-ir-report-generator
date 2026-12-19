@@ -1,0 +1,70 @@
+{
+  "findings": [
+    {
+      "QID": "91634",
+      "IP": "10.20.1.5",
+      "DNS": "vpn-gw.lab.examplecorp.com",
+      "Title": "Citrix ADC and Citrix Gateway Authentication Bypass",
+      "Severity": "5",
+      "CVSS3 Base": "9.8",
+      "CVE_ID": "CVE-2023-3519",
+      "Port": "443",
+      "Solution": "Apply the vendor hotfix and inspect the appliance for compromise."
+    },
+    {
+      "QID": "38739",
+      "IP": "10.20.5.18",
+      "DNS": "web02.lab.examplecorp.com",
+      "Title": "Apache HTTP Server Path Traversal and RCE",
+      "Severity": "5",
+      "CVSS3 Base": "9.8",
+      "CVE_ID": "CVE-2021-41773, CVE-2021-42013",
+      "Port": "80",
+      "Solution": "Upgrade Apache HTTP Server to 2.4.51 or later."
+    },
+    {
+      "QID": "105484",
+      "IP": "10.20.5.18",
+      "DNS": "web02.lab.examplecorp.com",
+      "Title": "OpenSSH Terrapin Prefix Truncation Weakness",
+      "Severity": "3",
+      "CVSS3 Base": "5.9",
+      "CVE_ID": "CVE-2023-48795",
+      "Port": "22",
+      "Solution": "Upgrade OpenSSH and disable vulnerable ChaCha20-Poly1305 and CBC-EtM modes."
+    },
+    {
+      "QID": "38173",
+      "IP": "10.20.8.44",
+      "DNS": "db02.lab.examplecorp.com",
+      "Title": "SSL Certificate Signed Using Weak Hashing Algorithm",
+      "Severity": "2",
+      "CVSS3 Base": "4.0",
+      "CVE_ID": "",
+      "Port": "1433",
+      "Solution": "Replace the certificate with one signed using SHA-256 or stronger."
+    },
+    {
+      "QID": "82023",
+      "IP": "10.20.7.50",
+      "DNS": "prn01.lab.examplecorp.com",
+      "Title": "ICMP Timestamp Request Information Disclosure",
+      "Severity": "1",
+      "CVSS3 Base": "2.1",
+      "CVE_ID": "CVE-1999-0524",
+      "Port": "",
+      "Solution": "Filter ICMP timestamp requests at the network boundary."
+    },
+    {
+      "QID": "730047",
+      "IP": "10.20.6.40",
+      "DNS": "ftp01.lab.examplecorp.com",
+      "Title": "FTP Service Allows Cleartext Authentication",
+      "Severity": "3",
+      "CVSS3 Base": "5.3",
+      "CVE_ID": "",
+      "Port": "21",
+      "Solution": "Replace FTP with SFTP or FTPS."
+    }
+  ]
+}

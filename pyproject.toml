@@ -1,0 +1,16 @@
+[project]
+name = "vuln-ir-report-generator"
+version = "1.0.0"
+description = "Prioritize vulnerability scan results with CISA KEV and EPSS and generate remediation reports"
+requires-python = ">=3.10"
+dependencies = ["python-docx>=1.0"]
+
+[project.scripts]
+vuln-reporter = "vuln_reporter.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["vuln_reporter"]

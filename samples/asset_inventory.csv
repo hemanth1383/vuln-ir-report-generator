@@ -1,0 +1,10 @@
+host,hostname,owner,criticality,internet_facing
+10.20.1.5,vpn-gw.lab.examplecorp.com,Network Engineering,critical,yes
+10.20.4.15,app01.lab.examplecorp.com,Application Platform,critical,yes
+10.20.4.22,portal01.lab.examplecorp.com,Application Platform,high,yes
+10.20.5.18,web02.lab.examplecorp.com,Web Services,high,yes
+10.20.6.40,ftp01.lab.examplecorp.com,Infrastructure,medium,no
+10.20.7.50,prn01.lab.examplecorp.com,End User Computing,low,no
+10.20.8.31,fs01.lab.examplecorp.com,Infrastructure,high,no
+10.20.8.44,db02.lab.examplecorp.com,Database Administration,critical,no
+10.20.9.12,jump02.lab.examplecorp.com,Infrastructure,high,no
